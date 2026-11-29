@@ -30,12 +30,12 @@ jobs:
         # releases, the scan stops describing the published binaries.
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.26'
+          go-version: '1.27'
           check-latest: true
           cache: true
 
       - name: Install govulncheck
-        run: go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
 
       # Reports only vulnerabilities this code can actually reach, which
       # is the part Dependabot's version matching misses in both

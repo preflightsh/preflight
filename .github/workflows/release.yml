@@ -47,8 +47,8 @@ jobs:
         # every go command fails instead of downloading a toolchain.
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.26'
-          # Without this, setup-go takes any cached 1.26.x the runner
+          go-version: '1.27'
+          # Without this, setup-go takes any cached 1.27.x the runner
           # image happens to ship and never looks for a newer patch, so
           # the toolchain that builds a release is whatever the runner
           # was baked with. That silently decides whether standard
