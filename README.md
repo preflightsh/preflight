@@ -495,6 +495,23 @@ git repository, because it cannot ask git which files are tracked or ignored.
 Run package-manager audits and the secrets check on the host or in the
 relevant language image.
 
+### Moving hosts: comparing ads.txt
+
+`ads_txt` confirms that the file exists, is valid, and is served. It does not
+know which sellers should be in it, so a file that lost a row still passes.
+Before switching DNS to a new host, compare the live file with the one you
+are about to deploy (bash or zsh):
+
+```bash
+curl -fsSL https://example.com/ads.txt -o /tmp/ads-live.txt &&
+  comm -23 <(tr -d '\r' < /tmp/ads-live.txt | sort -u) \
+           <(tr -d '\r' < public/ads.txt | sort -u)
+```
+
+This prints each line that is live now but missing from the new file. No
+output and no error means nothing was lost. Lines are compared exactly, so
+a spacing or comment change is listed too.
+
 ### Email authentication domain
 
 Set `checks.emailAuth.domain` to the actual email sending domain. SPF is checked
